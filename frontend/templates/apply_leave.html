@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h2>Apply for leave</h2><form method="post" class="card card-body mt-3">
+<div class="mb-3"><label class="form-label">Leave type</label><select class="form-select" name="leave_type" required><option value="">Choose...</option><option>Casual</option><option>Sick</option><option>Earned</option><option>Unpaid</option></select></div>
+<div class="row"><div class="col-md-6 mb-3"><label class="form-label">Start date</label><input class="form-control" type="date" name="start_date" min="{{ today }}" required></div><div class="col-md-6 mb-3"><label class="form-label">End date</label><input class="form-control" type="date" name="end_date" min="{{ today }}" required></div></div>
+<div class="mb-3"><label class="form-label">Reason</label><textarea class="form-control" name="reason" rows="3" minlength="5" maxlength="1000" required></textarea></div>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-primary align-self-start">Submit request</button></form>{% endblock %}

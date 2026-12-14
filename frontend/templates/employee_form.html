@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h2>{{ 'Edit employee' if employee else 'Add employee' }}</h2>
+<form method="post" class="card card-body mt-3"><div class="row g-3">
+{% if not employee %}<div class="col-md-6"><label class="form-label">Login username</label><input class="form-control" name="username" required minlength="3"></div>
+<div class="col-md-6"><label class="form-label">Temporary password (8+ characters)</label><input class="form-control" type="password" name="password" required minlength="8"></div>{% endif %}
+{% for field, label, type in [('full_name','Full name','text'),('email','Email','email'),('phone','Phone','text'),('department','Department','text'),('job_title','Job title','text'),('joining_date','Joining date','date')] %}
+<div class="col-md-6"><label class="form-label">{{ label }}</label><input class="form-control" type="{{ type }}" name="{{ field }}" value="{{ employee.get(field, '') if employee else '' }}" required></div>{% endfor %}
+</div><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="mt-3"><button class="btn btn-primary">Save</button> <a class="btn btn-light" href="{{ url_for('employees') }}">Cancel</a></div></form>{% endblock %}

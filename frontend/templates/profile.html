@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<h2>My profile</h2><div class="card card-body mt-3">
+<p><strong>Username:</strong> {{ user.username }}</p><p><strong>Account email:</strong> {{ user.email }}</p><p><strong>Role:</strong> {{ user.role }}</p>
+{% if employee %}<hr><p><strong>Name:</strong> {{ employee.full_name }}</p><p><strong>Department:</strong> {{ employee.department }}</p><p><strong>Job title:</strong> {{ employee.job_title }}</p><p><strong>Phone:</strong> {{ employee.phone or '—' }}</p><p><strong>Joining date:</strong> {{ employee.joining_date }}</p>{% else %}<p class="text-muted">Admin account</p>{% endif %}</div>{% endblock %}

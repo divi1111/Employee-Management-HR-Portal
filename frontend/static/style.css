@@ -1,0 +1,5 @@
+body { background: #f6f8fb; color: #243247; }
+.card { border: 0; border-radius: 12px; }
+.stat-card { border-left: 4px solid #0d6efd; box-shadow: 0 2px 12px rgba(30,50,80,.06); }
+.table { background: white; }
+.navbar-brand { letter-spacing: .2px; }

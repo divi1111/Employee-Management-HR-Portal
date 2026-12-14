@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h2>My dashboard</h2><p class="text-muted">Your HR activity at a glance</p>
+<div class="row g-3 mt-2"><div class="col-md-6"><div class="card stat-card"><div class="card-body"><div class="text-muted">My leave requests</div><div class="display-6 fw-semibold">{{ data.leave_count }}</div></div></div></div>
+<div class="col-md-6"><div class="card stat-card"><div class="card-body"><div class="text-muted">Pending requests</div><div class="display-6 fw-semibold">{{ data.pending_leaves }}</div></div></div></div></div>
+<a class="btn btn-primary mt-4" href="{{ url_for('apply_leave') }}">Apply for leave</a>{% endblock %}
